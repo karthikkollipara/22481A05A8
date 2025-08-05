@@ -1,24 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import ShortenerForm from './components/ShortenerForm';
+import ShortenedList from './components/ShortenedList';
+import StatisticsPage from './components/StatisticsPage';
+import { getToken } from './services/api';
+import { Container, Typography } from '@mui/material';
 
 function App() {
+  const [links, setLinks] = useState([]);
+
+  useEffect(() => {
+    getToken(); // get auth token on load
+  }, []);
+
+  const handleShorten = (data) => {
+    setLinks(prev => [...prev, data]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container>
+      <Typography variant="h4" sx={{ my: 2 }}>AffordMed URL Shortener</Typography>
+      <ShortenerForm onShorten={handleShorten} />
+      <ShortenedList links={links} />
+      <StatisticsPage />
+    </Container>
   );
 }
 
